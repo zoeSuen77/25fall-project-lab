@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.example.lab_mis.mapper.UsageRecordMapper">
+
+    <resultMap id="UsageRecordResultMap" type="com.example.lab_mis.entity.UsageRecord">
+        <id property="id" column="id"/>
+        <result property="reservationId" column="reservation_id"/>
+        <result property="userId" column="user_id"/>
+        <result property="labId" column="lab_id"/>
+        <result property="signInTime" column="sign_in_time"/>
+        <result property="signOutTime" column="sign_out_time"/>
+        <result property="usageDuration" column="usage_duration"/>
+        <result property="status" column="status"/>
+        <result property="signInRemark" column="sign_in_remark"/>
+        <result property="signOutRemark" column="sign_out_remark"/>
+        <result property="createdAt" column="created_at"/>
+        <result property="updatedAt" column="updated_at"/>
+    </resultMap>
+
+    <select id="selectById" resultMap="UsageRecordResultMap">
+        SELECT * FROM usage_record WHERE id = #{id}
+    </select>
+
+    <select id="selectAll" resultMap="UsageRecordResultMap">
+        SELECT * FROM usage_record ORDER BY created_at DESC
+    </select>
+
+    <select id="selectByUserId" resultMap="UsageRecordResultMap">
+        SELECT * FROM usage_record WHERE user_id = #{userId} ORDER BY created_at DESC
+    </select>
+
+    <select id="selectByLabId" resultMap="UsageRecordResultMap">
+        SELECT * FROM usage_record WHERE lab_id = #{labId} ORDER BY created_at DESC
+    </select>
+
+    <insert id="insert" parameterType="com.example.lab_mis.entity.UsageRecord" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO usage_record (
+        reservation_id, user_id, lab_id,
+        sign_in_time, sign_out_time,
+        usage_duration, status,
+        sign_in_remark, sign_out_remark,
+        created_at, updated_at
+        ) VALUES (
+        #{reservationId}, #{userId}, #{labId},
+        #{signInTime}, #{signOutTime},
+        #{usageDuration}, #{status},
+        #{signInRemark}, #{signOutRemark},
+        #{createdAt}, #{updatedAt}
+        )
+    </insert>
+
+    <update id="update" parameterType="com.example.lab_mis.entity.UsageRecord">
+        UPDATE usage_record
+        SET reservation_id = #{reservationId},
+        user_id = #{userId},
+        lab_id = #{labId},
+        sign_in_time = #{signInTime},
+        sign_out_time = #{signOutTime},
+        usage_duration = #{usageDuration},
+        status = #{status},
+        sign_in_remark = #{signInRemark},
+        sign_out_remark = #{signOutRemark},
+        created_at = #{createdAt},
+        updated_at = #{updatedAt}
+        WHERE id = #{id}
+    </update>
+
+    <delete id="delete" parameterType="long">
+        DELETE FROM usage_record WHERE id = #{id}
+    </delete>
+
+</mapper>

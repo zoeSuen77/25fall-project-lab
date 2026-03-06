@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.example.lab_mis.mapper.LabMapper">
+
+
+    <select id="findAll" resultType="com.example.lab_mis.entity.Lab">
+        SELECT * FROM lab
+    </select>
+
+    <select id="findById" parameterType="long" resultType="com.example.lab_mis.entity.Lab">
+        SELECT * FROM lab WHERE id = #{id}
+    </select>
+
+    <insert id="insert" parameterType="com.example.lab_mis.entity.Lab" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO lab (name, building, room, capacity, status)
+        VALUES (#{name}, #{building}, #{room}, #{capacity}, #{status})
+    </insert>
+
+    <update id="update" parameterType="com.example.lab_mis.entity.Lab">
+        UPDATE lab
+        SET name = #{name},
+        building = #{building},
+        room = #{room},
+        capacity = #{capacity},
+        status = #{status}
+        WHERE id = #{id}
+    </update>
+
+    <delete id="deleteById" parameterType="long">
+        DELETE FROM lab WHERE id = #{id}
+    </delete>
+
+</mapper>

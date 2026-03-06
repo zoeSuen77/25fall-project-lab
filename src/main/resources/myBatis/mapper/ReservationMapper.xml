@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.example.lab_mis.mapper.ReservationMapper">
+
+    <resultMap id="ReservationResultMap" type="com.example.lab_mis.entity.Reservation">
+        <id property="id" column="id"/>
+        <result property="userId" column="user_id"/>
+        <result property="labId" column="lab_id"/>
+        <result property="title" column="title"/>
+        <result property="purpose" column="purpose"/>
+        <result property="startTime" column="start_time"/>
+        <result property="endTime" column="end_time"/>
+        <result property="status" column="status"/>
+        <result property="approverId" column="approver_id"/>
+        <result property="approvalRemark" column="approval_remark"/>
+        <result property="createdAt" column="created_at"/>
+        <result property="updatedAt" column="updated_at"/>
+    </resultMap>
+
+    <select id="selectById" resultMap="ReservationResultMap">
+        SELECT * FROM reservation WHERE id = #{id}
+    </select>
+
+    <select id="selectAll" resultMap="ReservationResultMap">
+        SELECT * FROM reservation ORDER BY created_at DESC
+    </select>
+
+    <select id="selectByUserId" resultMap="ReservationResultMap">
+        SELECT * FROM reservation WHERE user_id = #{userId} ORDER BY created_at DESC
+    </select>
+
+    <select id="selectPending" resultMap="ReservationResultMap">
+        SELECT * FROM reservation WHERE status = 0 ORDER BY created_at DESC
+    </select>
+
+
+    <insert id="insert" parameterType="com.example.lab_mis.entity.Reservation" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO reservation (user_id, lab_id, title, purpose, start_time, end_time, status,
+        approver_id, approval_remark, created_at, updated_at)
+        VALUES (#{userId}, #{labId}, #{title}, #{purpose}, #{startTime}, #{endTime}, #{status},
+        #{approverId}, #{approvalRemark}, #{createdAt}, #{updatedAt})
+    </insert>
+
+    <update id="update" parameterType="com.example.lab_mis.entity.Reservation">
+        UPDATE reservation
+        SET user_id = #{userId},
+        lab_id = #{labId},
+        title = #{title},
+        purpose = #{purpose},
+        start_time = #{startTime},
+        end_time = #{endTime},
+        status = #{status},
+        approver_id = #{approverId},
+        approval_remark = #{approvalRemark},
+        created_at = #{createdAt},
+        updated_at = #{updatedAt}
+        WHERE id = #{id}
+    </update>
+
+    <delete id="delete" parameterType="long">
+        DELETE FROM reservation WHERE id = #{id}
+    </delete>
+
+    <update id="updateStatus">
+        UPDATE reservation
+        SET status = #{status},
+        approval_remark = #{remark},
+        approver_id = #{approverId},
+        updated_at = NOW()
+        WHERE id = #{id}
+    </update>
+
+    <update id="cancel">
+        UPDATE reservation
+        SET status = 3,
+        updated_at = NOW()
+        WHERE id = #{id}
+    </update>
+
+    <select id="checkConflict" resultMap="ReservationResultMap">
+        SELECT * FROM reservation
+        WHERE lab_id = #{labId}
+        AND status IN (0, 1)
+        AND (start_time &lt; #{endTime} AND end_time &gt; #{startTime})
+
+    </select>
+
+</mapper>

@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.example.lab_mis.mapper.UserRoleMapper">
+
+    <resultMap id="UserRoleResultMap" type="com.example.lab_mis.entity.UserRole">
+        <id column="id" property="id" />
+        <result column="user_id" property="userId" />
+        <result column="role_id" property="roleId" />
+        <result column="created_at" property="createdAt" />
+    </resultMap>
+
+    <select id="selectById" resultMap="UserRoleResultMap">
+        SELECT * FROM user_role WHERE id = #{id}
+    </select>
+
+    <select id="selectAll" resultMap="UserRoleResultMap">
+        SELECT * FROM user_role
+    </select>
+
+    <select id="selectByUserId" resultMap="UserRoleResultMap">
+        SELECT * FROM user_role WHERE user_id = #{userId}
+    </select>
+
+    <insert id="insert" parameterType="com.example.lab_mis.entity.UserRole" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO user_role (user_id, role_id, created_at)
+        VALUES (#{userId}, #{roleId}, #{createdAt})
+    </insert>
+
+    <delete id="delete" parameterType="long">
+        DELETE FROM user_role WHERE id = #{id}
+    </delete>
+
+    <delete id="deleteByUserId" parameterType="long">
+        DELETE FROM user_role WHERE user_id = #{userId}
+    </delete>
+
+    <!-- ✅ 获取用户对应的角色名 -->
+    <select id="getRolesByUserId" resultType="string">
+        SELECT r.name
+        FROM user_role ur
+        JOIN role r ON ur.role_id = r.id
+        WHERE ur.user_id = #{userId}
+    </select>
+
+</mapper>
